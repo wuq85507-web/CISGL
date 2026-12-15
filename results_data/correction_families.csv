@@ -1,0 +1,17 @@
+family,tests
+RQ1,36
+NASA,36
+components,16
+regional,4
+permuted,4
+retention_5,4
+retention_10,4
+retention_25,4
+retention_50,4
+expanded,4
+alignment,16
+retention_100,4
+interaction_5,4
+interaction_25,4
+eta,12
+classifier_extension,12

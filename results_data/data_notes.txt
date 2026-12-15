@@ -1,0 +1,20 @@
+Target means and paired statistics for the main manuscript and Supplementary Material.
+paired_statistics.csv includes raw p values, BH-adjusted q values, and rank-biserial effects.
+W/T/L counts use the stated reference; differences use that reference minus comparator.
+Within-target standard deviations come from saved aggregate seed-variation reports.
+Regional coverage and apache selection files preserve per-target coverage and case records.
+Raw benchmark datasets and per-seed individual prediction logs are not bundled; all model-training and evaluation scripts are included in the package root, experiments/, and extensions/.
+
+Full-source configurations are named CISGL (100%) and CISGL-Graph (100%) throughout the CSV files.
+
+Classifier extension (main paper Section 6.3, Table 10 and Figure 9):
+classifier_extension_target_means.csv: 150 rows, six configurations x 25 targets,
+with four metric means over 30 runs. random_ordinary = Random baseline;
+complementary_graph = CISGL. The LR CISGL rows reuse the RQ1 results.
+classifier_extension_overall_means.csv: six target-equal overall mean rows.
+classifier_extension_statistics.csv: 12 paired tests, including raw p, adjusted q,
+win/tie/loss counts, and rank-biserial effects. Positive differences favor CISGL.
+These tests are also in paired_statistics.csv (family classifier_extension)
+and are jointly BH-corrected within that family.
+The random LR baseline here uses ordinary LR (experiments/fair_random_lr.py), whereas
+the RQ2 random-selection ablation uses Graph LR.

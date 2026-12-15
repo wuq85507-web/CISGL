@@ -1,0 +1,33 @@
+CISGL replication code and result tables
+
+Environment:
+Python 3.10.9, NumPy 2.2.6, pandas 2.3.3, SciPy 1.15.3, scikit-learn 1.7.2, threadpoolctl 3.7.0.
+Install core packages:
+    pip install -r requirements.txt
+
+Optional dependencies:
+- ASCSA baseline (experiments/ascsa_dnn_mmd.py): torch, imbalanced-learn
+- DSSDPP baseline (experiments/dssdpp.py): Java runtime and weka.jar placed at
+  experiments/paper_assets/weka.jar (from https://zenodo.org/records/6651565).
+  Default single-source selection is MMD (--dssdpp-selection mmd).
+
+Directory overview:
+- selection.py, graph_lr.py, graph_tuning.py: core CISGL selection, target-graph LR, and LOPO tuning.
+- dataset_loader.py, prepare_nasa_d2.py, run_experiment.py: dataset loading and main runner.
+- experiments/: CISGL, ablations, random controls (fair_random_lr.py, random_budget.py), comparators, alignment runs.
+- extensions/mda/: MDA baseline for the 25 benchmark targets (run_mda.py) and 12 NASA targets (run_nasa_rq4.py).
+- extensions/classifier_extension/: RF/DT classifier extension with probability graph smoothing (run_30seeds.py).
+- analysis/: Scott-Knott ESD grouping (sk_functions.py) and four-metric statistics (prepare_statistics.py).
+- analyze_*.py, check_graph_grid_boundary.py: summary and grid-boundary scripts.
+- results_data/: target-level means, paired Wilcoxon/BH statistics, run variability, selection records (see data_notes.txt).
+
+Datasets:
+Public benchmark datasets are included under ./datasets/ (or pass --data-root):
+  datasets/ASCSA_25/{ReLink,AEEEM,JIRA,PROMISE,Kamei}/*.csv
+  datasets/additional/NASA_D2/*.arff  (CM1, JM1, KC1, KC3, MC1, MC2, MW1, PC1..PC5)
+
+Example commands:
+  python -m experiments.coverage_uncertainty_graph_lr --data-root ./datasets --dataset ReLink --budget-frac 0.25 --seeds 0 1 2 3 4
+  python extensions/mda/run_mda.py --data-root ./datasets
+  python extensions/classifier_extension/run_30seeds.py --data-root ./datasets
+  python run_experiment.py --help
