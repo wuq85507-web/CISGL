@@ -27,7 +27,7 @@ All benchmark datasets used in the paper are included under `datasets/`.
 | Kamei | 3 (`bugzilla`, `columba`, `postgres`) | 14 | `datasets/ASCSA_25/Kamei/` |
 | Cleaned NASA D'' | 12 (`CM1`, `JM1`, `KC1`, `KC3`, `MC1`, `MC2`, `MW1`, `PC1`–`PC5`) | 20 | `datasets/additional/NASA_D2/` |
 
-The 25-project collection (ReLink, AEEEM, JIRA, PROMISE, Kamei) follows the public CPDP benchmark suite used in [Singh and Kumar (2026)](https://doi.org/10.1109/TSE.2026.3667334), and the 12 cleaned NASA D'' ARFF files are taken from the [cleaned NASA Defect Dataset](https://github.com/klainfo/NASADefectDataset/tree/9a25ad697a4f3177ea541392e9ed21005d5f7aa1) (Shepperd et al., 2013). Within each family, each project serves once as the unlabeled target while the remaining projects form the labeled source pool. `dataset_loader.py` loads all files directly, removes rows with missing or non-finite values, binarizes defect labels (`> 0 -> 1`), deduplicates identical metric vectors within each source project, and aligns the 12 NASA D'' ARFF files to their 20 shared metrics (`KC4` is excluded because its ARFF file is empty).
+The 25-project collection (ReLink, AEEEM, JIRA, PROMISE, Kamei) follows the public CPDP benchmark suite used in [Singh and Kumar (2026)](https://doi.org/10.1109/TSE.2026.3667334), and the 12 cleaned NASA D'' ARFF files are taken from the [cleaned NASA Defect Dataset](https://github.com/klainfo/NASADefectDataset/tree/9a25ad697a4f3177ea541392e9ed21005d5f7aa1) (Shepperd et al., 2013). Within each family, each project serves once as the unlabeled target while the remaining projects form the labeled source pool. Data loading and preprocessing are handled automatically by the experiment scripts: rows with missing or non-finite values are removed, defect counts are converted to binary labels (`> 0 -> 1`), duplicate metric vectors are removed within each source project while all valid target instances are retained, and the 12 NASA D'' ARFF files are aligned to their 20 shared metrics (`KC4` is excluded because its ARFF file is empty).
 
 ## Repository Structure
 
@@ -55,4 +55,19 @@ python -m experiments.coverage_uncertainty_graph_lr --dataset paper --budget-fra
 python -m experiments.coverage_uncertainty_graph_lr --dataset NASA_D2 --budget-frac 0.25 --seeds 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 --output-dir results/nasa
 ```
 
-Each run writes `per_run_metrics.csv` to its output directory. Target-level means can be compared with `results_data/RQ1_target_means.csv` and `results_data/NASA_target_means.csv`. See `Note.txt` for baseline commands and optional dependencies.
+Each run writes `per_run_metrics.csv` to its output directory. Target-level means can be compared with `results_data/RQ1_target_means.csv` and `results_data/NASA_target_means.csv`. Use `--dataset paper` (or a single family name such as `ReLink`) for the 25-project benchmark and `--dataset NASA_D2` for NASA D''; `--dataset all` references additional external archives not included in this repository.
+
+## Main Experiment Scripts
+
+The main RQ scripts under `experiments/` share the same CLI interface (`python -m experiments.<name> --dataset ... --budget-frac ... --seeds ... --output-dir ...`):
+
+| Experiment | Script (`experiments/`) |
+|---|---|
+| RQ1 – Main comparison (CISGL) | `coverage_uncertainty_graph_lr.py` |
+| RQ2 – Coverage only (`CISGL-L`) | `coverage_only_graph_lr.py` |
+| RQ2 – Uncertainty only (`CISGL-H`) | `uncertainty_only_graph_lr.py` |
+| RQ3 – Without target graph (`CISGL-Graph`) | `coverage_uncertainty.py` |
+| RQ3 – Node-permuted target graph | `coverage_uncertainty_permuted_graph_lr.py` |
+| RQ4 – Independent NASA D'' validation | `coverage_uncertainty_graph_lr.py` (`--dataset NASA_D2`) |
+
+See `Note.txt` for competing baseline commands and optional dependencies.
