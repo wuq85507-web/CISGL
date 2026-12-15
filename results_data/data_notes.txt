@@ -3,7 +3,7 @@ paired_statistics.csv includes raw p values, BH-adjusted q values, and rank-bise
 W/T/L counts use the stated reference; differences use that reference minus comparator.
 Within-target standard deviations come from saved aggregate seed-variation reports.
 Regional coverage and apache selection files preserve per-target coverage and case records.
-Raw benchmark datasets and per-seed individual prediction logs are not bundled; all model-training and evaluation scripts are included in the package root, experiments/, and extensions/.
+Per-seed individual prediction logs are not bundled; benchmark datasets are included under datasets/, and all model-training and evaluation scripts are included in the package root, experiments/, and extensions/.
 
 Full-source configurations are named CISGL (100%) and CISGL-Graph (100%) throughout the CSV files.
 
